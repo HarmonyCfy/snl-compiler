@@ -1,0 +1,5 @@
+/target
+/reports
+*.rar
+.vscode
+.VSCodeCounter

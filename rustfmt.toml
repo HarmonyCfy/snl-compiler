@@ -1,0 +1,11 @@
+brace_style = "AlwaysNextLine"
+control_brace_style = "AlwaysNextLine"
+fn_args_layout = "Compressed"
+fn_params_layout = "Compressed"
+use_small_heuristics = "Off"
+struct_lit_single_line = true
+struct_lit_width = 108
+max_width = 108
+single_line_if_else_max_width = 108
+comment_width = 108
+wrap_comments = false

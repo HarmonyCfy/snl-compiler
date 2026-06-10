@@ -1,0 +1,16 @@
+program test_native
+fn fibonacci(int n): int
+begin
+    if n <= 1 then
+        return n;
+    else
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    fi
+end
+
+begin
+    let _start := clock();
+    write(fibonacci(30));
+    let _end := clock();
+    write("time:", _end - _start);
+end.

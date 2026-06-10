@@ -1,0 +1,110 @@
+program AllFeatures;
+#
+# 演示 SNL 全部特性
+#
+
+#
+# 类型定义
+#
+type
+    # 记录类型：学生
+    Student = record
+        str name;
+        integer age;
+        array [0..3] of integer scores;
+    end;
+    # 数组类型
+    IntArray = array [0..5] of integer;
+
+#
+# 全局变量声明
+#
+var
+    integer total;
+    char grade;
+    bool pass;
+    Student stu;
+    IntArray arr;
+
+#
+# 过程：计算数组元素和，通过引用参数返回结果
+#
+procedure SumArray(IntArray a; var integer result)
+begin
+    for i in 0..5 do
+        result += a[i];
+    endfor
+end
+
+#
+# 递归函数：计算阶乘
+#
+fn Fact(integer n): integer
+begin
+    if n <= 1 then
+        return 1;
+    else
+        return Fact(n - 1) * n;       # 递归调用
+    fi;
+end
+
+#
+# 过程：处理学生信息（内部包含嵌套过程）
+#
+procedure ProcessStudent(Student s)
+    # 嵌套过程：计算平均分
+    fn CalcAvg(Student stu): integer
+    begin
+        let sum := stu.scores[0] + stu.scores[1] + stu.scores[2]; # let 快速声明并初始化变量
+        return sum / 3;
+    end
+begin
+    let avg := CalcAvg(s);            # 调用嵌套函数
+    write("平均分", avg);
+    if avg >= 60 then
+        pass := true;
+        grade := 'P'
+    else
+        pass := false;
+        grade := 'F'
+    fi;
+    write("等级:", grade);
+end
+
+#
+# 主程序
+#
+begin
+    # 数组操作与循环
+    total := 0;
+    for i in 0..5 do
+        println("请输入数组第{}个元素", i);
+        read(arr[i]);
+        total += arr[i];
+    endfor;
+    SumArray(arr, total);       # 调用过程（引用参数）
+    write("总计:", total);
+
+    # 递归调用
+    pass := false;
+    grade := 'F';
+    total := Fact(5);           # 调用递归函数
+    write("5!的结果:", total);
+
+    # 读写学生记录
+    println("请输入学生姓名:");
+    read(stu.name);
+    println("请输入学生年龄:");
+    read(stu.age);  
+    
+    for i in 0..3 do
+        println("请输入第学生的第{}个成绩:", i + 1);
+        read(stu.scores[i]);
+    endfor;
+    ProcessStudent(stu);        # 调用内部含嵌套过程的函数
+
+    # 布尔与逻辑运算
+    write("是否挂科", not pass);   # 输出 true (pass 为 false 时)
+
+    write("程序结束")               # 输出结束标志
+end.
